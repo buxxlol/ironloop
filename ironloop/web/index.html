@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Dashboard</title>
+<link rel="icon" href="/icon.svg">
+<link rel="stylesheet" href="/style.css">
+<script src="/app.js" defer></script>
+</head>
+<body>
+<p id="status" class="sr" role="status"></p>
+<div id="alert" role="alert"></div>
+<div id="screen" class="screen" hidden></div>
+<div id="app" hidden>
+  <p id="practice" class="practice" hidden><strong>Practice mode.</strong> These machines are made up. Nothing you do here changes your computer.</p>
+  <div class="layout">
+    <header id="top" class="top"></header>
+    <main class="main">
+      <section id="summary" class="summary" aria-labelledby="headline"></section>
+      <section id="mat" class="mat" aria-labelledby="mat-title">
+        <h2 id="mat-title">Live</h2>
+        <ul id="corners" class="corners"></ul>
+        <div id="floor" class="floor" tabindex="0" role="region" aria-label="What the agents have done, oldest first">
+          <ol id="feed" class="feed"></ol>
+        </div>
+      </section>
+      <section id="routes" class="routes" aria-labelledby="routes-title"></section>
+      <section id="weaknesses" class="weaknesses" aria-labelledby="weaknesses-title"></section>
+      <section id="history" class="history" aria-labelledby="history-title"></section>
+    </main>
+  </div>
+</div>
+<noscript><p class="screen">This page needs JavaScript. It only runs the script that came with the program.</p></noscript>
+</body>
+</html>

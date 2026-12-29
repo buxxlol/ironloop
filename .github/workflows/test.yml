@@ -1,0 +1,41 @@
+name: Tests
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, ubuntu-latest]
+        python: ["3.10", "3.15"]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: ${{ matrix.python }}
+
+      - name: Run the tests
+        run: python -m unittest discover -s tests
+
+      - name: Install it
+        run: pip install .
+      - name: Check the installed copy has its web page and Windows script
+        working-directory: ${{ runner.temp }}
+        run: |
+          ironloop --help
+          python -c "import ironloop, pathlib; p = pathlib.Path(ironloop.__file__).parent; assert (p / 'collect.ps1').exists() and (p / 'web' / 'index.html').exists()"
+
+      # Read-only. Uses the system's own Python, which is what someone on a real server would run.
+      - name: Scan this Linux machine
+        if: runner.os == 'Linux'
+        run: sudo python3 -m ironloop scan

@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ironloop"
+version = "0.1.0"
+description = "Finds the ways into your own Windows PC, Linux server or Discord bot, closes them, and checks they are closed."
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+license-files = ["LICENSE"]
+dependencies = []
+
+[project.scripts]
+ironloop = "ironloop.__main__:main"
+
+[tool.setuptools]
+packages = ["ironloop"]
+
+[tool.setuptools.package-data]
+ironloop = ["collect.ps1", "web/*"]
