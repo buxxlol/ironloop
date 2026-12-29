@@ -1,4 +1,5 @@
 import json
+import os
 import subprocess
 import sys
 import tempfile
@@ -354,14 +355,22 @@ class Collector(unittest.TestCase):
     def test_who_can_write_a_file(self):
         script = Path(windows.__file__).with_name("collect.ps1").read_text(encoding="utf-8")
         helper = script[script.index("$anyone ="):script.index("Get-Fact 'services'")]
+        own_modules = next(x for x in script.splitlines() if x.startswith("$env:PSModulePath"))
         with tempfile.TemporaryDirectory() as folder:
+            # PowerShell 7 hands its own modules down to this older one, which cannot use them.
+            newer = Path(folder, "Microsoft.PowerShell.Security")
+            newer.mkdir()
+            (newer / "Microsoft.PowerShell.Security.psd1").write_text(
+                "@{ ModuleVersion = '7.0.0.0'; PowerShellVersion = '7.0'; RootModule = 'none.dll'; "
+                "CmdletsToExport = 'Get-Acl' }")
             mine = Path(folder, "mine.exe")
             mine.touch()
             out = subprocess.run(
                 ["powershell.exe", "-NoProfile", "-NonInteractive", "-Command",
-                 "$ErrorActionPreference = 'Stop'\n" + helper +
+                 f"$ErrorActionPreference = 'Stop'\n{own_modules}\n{helper}"
                  f"Test-Writable '{mine}'; Test-Writable '{folder}\\none.exe'"],
-                capture_output=True, text=True, timeout=30).stdout
+                capture_output=True, text=True, timeout=30,
+                env=os.environ | {"PSModulePath": f"{folder};{os.environ.get('PSModulePath', '')}"}).stdout
         self.assertEqual(out.split(), ["True", "False"])
 
 

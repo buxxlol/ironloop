@@ -459,6 +459,11 @@ class Tasks(unittest.TestCase):
             "bun bot.ts", "node /srv/bot/index.js", "python3 (a command, not a file)",
             "python3 /usr/local/bin/panel"])
 
+    def test_the_scan_does_not_report_itself(self):
+        line = "{} root python3 -m ironloop scan"
+        self.assertEqual(linux.parse_root_apps(line.format(os.getpid())), [])
+        self.assertEqual(linux.parse_root_apps(line.format(os.getpid() + 1)), ["python3 ironloop"])
+
     def test_writable(self):
         with tempfile.TemporaryDirectory() as folder:
             path = Path(os.path.realpath(folder), "cron.d", "task.d", "backup")

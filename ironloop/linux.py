@@ -327,7 +327,7 @@ def parse_root_apps(text: str, in_container=lambda pid: False) -> list[str]:
     found = set()
     for line in text.splitlines():
         words = line.split()
-        if len(words) < 4 or words[1] != "root":
+        if len(words) < 4 or words[1] != "root" or words[0] == str(os.getpid()):  # this scan itself
             continue
         program = os.path.basename(words[2])
         # The rest of the command can hold passwords, so only the script's name is kept.

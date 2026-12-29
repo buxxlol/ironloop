@@ -218,7 +218,7 @@ The dashboard's link contains a random key that changes each time you start it. 
 - **It does not replace antivirus, updates or backups.** It is not an antivirus and does not look for malware.
 - **It is new, and parts have had little real use:**
   - The Windows checks have been run on a real Windows 11 PC.
-  - The Linux checks have only been tested against saved command output, not on a real server.
+  - The Linux checks have been run on the Ubuntu machines GitHub uses for testing and against saved command output, not on a server in daily use.
   - The fixes that change Windows or Linux settings have only been tested on practice machines and with the system commands replaced by stand-ins. They have not been tested on a real machine.
 - **You can lock yourself out of a server.** That is why its SSH and firewall fixes are off unless you add `--server-fixes`. Before you use one, make sure your hosting company gives you a web console, keep your current connection open, and test a second connection before you close the first. Ironloop does not undo a change by itself if you lose the connection.
 - **Open ports are worked out from your firewall's rules.** Nothing tries to connect from another device, and only TCP is checked.

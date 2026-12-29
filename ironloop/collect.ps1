@@ -1,6 +1,9 @@
 # Read-only. Every section can fail alone; a failed one is sent as null and shown as "not checked".
 $ErrorActionPreference = 'Stop'
 $ProgressPreference = 'SilentlyContinue'
+# Only Windows' own modules. Started from PowerShell 7, this would otherwise load modules made for that
+# version, and Get-Acl would fail. One planted in the user's Documents could also run as admin.
+$env:PSModulePath = "$PSHOME\Modules"
 [Console]::OutputEncoding = [Text.Encoding]::UTF8
 $facts = @{}
 function Get-Fact([string]$Name, [scriptblock]$Read) {
