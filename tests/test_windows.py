@@ -365,6 +365,9 @@ class Collector(unittest.TestCase):
                 "CmdletsToExport = 'Get-Acl' }")
             mine = Path(folder, "mine.exe")
             mine.touch()
+            # Run as administrator, a new temporary file can be closed to everyone else, so open it.
+            subprocess.run(["icacls", str(mine), "/grant", "*S-1-5-32-545:(W)"], check=True,
+                           capture_output=True)
             out = subprocess.run(
                 ["powershell.exe", "-NoProfile", "-NonInteractive", "-Command",
                  f"$ErrorActionPreference = 'Stop'\n{own_modules}\n{helper}"
